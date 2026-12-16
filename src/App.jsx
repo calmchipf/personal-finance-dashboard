@@ -1,8 +1,14 @@
 import { useState } from 'react';
 import { TransactionProvider } from './context/TransactionContext';
+import { SettingsProvider, useSettings } from './context/SettingsContext';
 import Transactions from './features/transactions/Transactions';
 import Dashboard from './features/dashboard/Dashboard';
-export default function App() {
+import Settings from './features/settings/Settings';
+function Layout() {
   const [page, setPage] = useState('Dashboard');
-  return <TransactionProvider><main><h1>Personal Finance</h1><nav>{['Dashboard','Transactions','Settings'].map(name => <button key={name} onClick={() => setPage(name)}>{name}</button>)}</nav>{page === 'Dashboard' ? <Dashboard /> : page === 'Transactions' ? <Transactions /> : <h2>Settings</h2>}</main></TransactionProvider>;
+  const { budget, theme } = useSettings();
+  return <div className={'app '+theme}><main><h1>Personal Finance</h1><nav>{['Dashboard','Transactions','Settings'].map(name => <button key={name} onClick={() => setPage(name)}>{name}</button>)}</nav>{page === 'Dashboard' ? <Dashboard budget={budget} /> : page === 'Transactions' ? <Transactions /> : <Settings />}</main></div>;
+}
+export default function App() {
+  return <SettingsProvider><TransactionProvider><Layout /></TransactionProvider></SettingsProvider>;
 }
