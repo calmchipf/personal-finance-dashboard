@@ -1,16 +1,55 @@
-# React + Vite
+# Personal Finance Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React SPA for viewing monthly financial activity, managing transactions and setting a spending budget. Uses synthetic data and a local asynchronous mock API.
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires Node.js compatible with the installed Vite version and npm.
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the URL printed by Vite. Run `npm run build` to create a production build.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Dashboard: monthly income, expenses, balance, category spending and budget usage.
+- Transactions: add, delete and filter by month and type.
+- Settings: monthly budget and theme, saved in localStorage.
+
+Transactions are in memory. Refresh or successful mock API reload restores the seed data. The error simulation button demonstrates a failed request and retry.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  App --> SP[Settings Provider]
+  SP --> TP[Transaction Provider]
+  TP --> Layout
+  Layout --> DC[Dashboard Container]
+  Layout --> TC[Transactions Container]
+  Layout --> SC[Settings Container]
+  DC --> DV[Dashboard View]
+  TC --> TV[Transactions View]
+  SC --> SV[Settings View]
+  DC -. reads .-> TP
+  TC -. reads and updates .-> TP
+  SC -. reads and updates .-> SP
+  Layout -. reads .-> SP
+  TP --> API[Mock API]
+  SP --> LS[localStorage]
+  DC --> F[Finance utilities]
+```
+
+## Structure
+
+- `src/features/`: dashboard, transactions and settings containers and views.
+- `src/context/`: shared transaction and settings state.
+- `src/services/`: mock data retrieval.
+- `src/shared/`: calculations, formatting and loading/error UI.
+- `src/App.jsx`: providers and navigation.
+- `src/index.css`: basic styles.
+
+No real financial accounts, authentication, ML or backend are included.
